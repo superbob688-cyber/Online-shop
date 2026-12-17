@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SHOPUZ - Biz haqimizda</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .about-hero {
+            background: linear-gradient(120deg, #222, #ff6600);
+            color: white;
+            padding: 90px 7%;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .about-hero p {
+            font-size: 18px;
+        }
+
+        .about-container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 60px 20px;
+        }
+
+        .about-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 70px;
+        }
+
+        .about-section img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .about-text h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            color: #ff6600;
+        }
+
+        .about-text p {
+            line-height: 1.9;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .feature {
+            background: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #0001;
+            transition: 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-7px);
+        }
+
+        .feature span {
+            font-size: 40px;
+        }
+
+        .feature h3 {
+            margin: 15px 0;
+            color: #ff6600;
+        }
+
+        .feature p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .statistics {
+            background: #222;
+            color: white;
+            padding: 50px 7%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            text-align: center;
+            gap: 20px;
+        }
+
+        .stat h2 {
+            color: #ff6600;
+            font-size: 35px;
+        }
+
+        .stat p {
+            font-size: 16px;
+        }
+
+        .about-contact {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .about-contact h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .about-contact p {
+            margin-bottom: 25px;
+            color: #666;
+        }
+
+        @media(max-width: 700px) {
+            .about-section {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .statistics {
+                grid-template-columns: 1fr;
+            }
+
+            .about-hero h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        SHOP<span>UZ</span>
+    </div>
+
+    <nav>
+        <a href="index.html">Bosh sahifa</a>
+        <a href="index.html#products">Mahsulotlar</a>
+        <a href="about.html">Biz haqimizda</a>
+        <a href="contact.html">Aloqa</a>
+    </nav>
+
+    <a href="cart.html" class="cart-link">
+        🛒 Savat
+    </a>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="about-hero">
+
+    <h1>Biz haqimizda</h1>
+
+    <p>
+        SHOPUZ — sifatli mahsulotlar va qulay xaridlar manzili!
+    </p>
+
+</section>
+
+
+<div class="about-container">
+
+    <!-- OUR STORY -->
+
+    <div class="about-section">
+
+        <div class="about-text">
+
+            <h2>Bizning tariximiz</h2>
+
+            <p>
+                SHOPUZ zamonaviy internet-do'kon bo'lib,
+                mijozlarga internet orqali qulay va tez
+                xarid qilish imkoniyatini taqdim etadi.
+            </p>
+
+            <p>
+                Biz elektronika, kiyim-kechak, oyoq kiyimlar
+                va turli aksessuarlarni bir joyda taklif qilamiz.
+            </p>
+
+            <p>
+                Bizning asosiy maqsadimiz — mijozlarimizga
+                sifatli xizmat ko'rsatish va xarid jarayonini
+                imkon qadar osonlashtirish.
+            </p>
+
+        </div>
+
+        <img
+            src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900"
+            alt="Online shopping"
+        >
+
+    </div>
+
+
+    <!-- OUR MISSION -->
+
+    <div class="about-section">
+
+        <img
+            src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=900"
+            alt="Shopping service"
+        >
+
+        <div class="about-text">
+
+            <h2>Bizning maqsadimiz</h2>
+
+            <p>
+                Har bir mijoz uchun qulay, ishonchli va
+                zamonaviy xarid muhitini yaratish.
+            </p>
+
+            <p>
+                Biz mahsulotlarimiz sifati, xizmat ko'rsatish
+                tezligi va mijozlar mamnuniyatiga alohida
+                e'tibor beramiz.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- FEATURES -->
+
+    <h2 class="section-title">
+        Nima uchun SHOPUZ?
+    </h2>
+
+    <div class="features">
+
+        <div class="feature">
+
+            <span>🚚</span>
+
+            <h3>Tez yetkazib berish</h3>
+
+            <p>
+                Buyurtmalaringizni imkon qadar tez
+                yetkazib berishga intilamiz.
+            </p>
+
+        </div>
+
+        <div class="feature">
+
+            <span>💎</span>
+
+            <h3>Sifatli mahsulotlar</h3>
+
+            <p>
+                Mijozlarimiz uchun sifatli mahsulotlarni
+                taklif qilishga harakat qilamiz.
+            </p>
+
+        </div>
+
+        <div class="feature">
+
+            <span>💬</span>
+
+            <h3>Yordam xizmati</h3>
+
+            <p>
+                Savollaringiz bo'lsa, biz bilan
+                bog'lanishingiz mumkin.
+            </p>
+
+        </div>
+
+        <div class="feature">
+
+            <span>💰</span>
+
+            <h3>Qulay narxlar</h3>
+
+            <p>
+                Turli mahsulotlarni hamyonbop narxlarda
+                xarid qilish imkoniyati.
+            </p>
+
+        </div>
+
+        <div class="feature">
+
+            <span>🔒</span>
+
+            <h3>Xavfsiz xarid</h3>
+
+            <p>
+                Xarid jarayonida mijozlar ishonchini
+                qadrlaymiz.
+            </p>
+
+        </div>
+
+        <div class="feature">
+
+            <span>⭐</span>
+
+            <h3>Mijozlar mamnuniyati</h3>
+
+            <p>
+                Sizning mamnunligingiz biz uchun
+                juda muhim.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- STATISTICS -->
+
+<section class="statistics">
+
+    <div class="stat">
+        <h2>100+</h2>
+        <p>Mahsulotlar</p>
+    </div>
+
+    <div class="stat">
+        <h2>24/7</h2>
+        <p>Onlayn xizmat</p>
+    </div>
+
+    <div class="stat">
+        <h2>100%</h2>
+        <p>Mijozlarga e'tibor</p>
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="about-contact">
+
+    <h2>Biz bilan bog'laning!</h2>
+
+    <p>
+        SHOPUZ xizmatlari haqida batafsil ma'lumot olish
+        uchun bizga murojaat qiling.
+    </p>
+
+    <a href="contact.html" class="btn">
+        Aloqa sahifasiga o'tish
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>SHOPUZ</h2>
+
+    <p>📞 +998 90 123 45 67</p>
+
+    <p>📧 shopuz@gmail.com</p>
+
+    <p>
+        <a href="index.html">Bosh sahifa</a> |
+        <a href="about.html">Biz haqimizda</a> |
+        <a href="contact.html">Aloqa</a>
+    </p>
+
+    <p>
+        © 2026 SHOPUZ. Barcha huquqlar himoyalangan.
+    </p>
+
+</footer>
+
+</body>
+</html>

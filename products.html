@@ -1,0 +1,557 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SHOPUZ - Mahsulotlar</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="products.css">
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        SHOP<span>UZ</span>
+    </div>
+
+    <nav>
+        <a href="index.html">Bosh sahifa</a>
+        <a href="products.html">Mahsulotlar</a>
+        <a href="about.html">Biz haqimizda</a>
+        <a href="contact.html">Aloqa</a>
+    </nav>
+
+    <a href="cart.html" class="cart-link">
+        🛒 Savat (<span id="cart-count">0</span>)
+    </a>
+
+</header>
+
+
+<!-- PAGE TITLE -->
+
+<section class="products-hero">
+
+    <h1>Bizning mahsulotlar</h1>
+
+    <p>O'zingizga kerakli mahsulotlarni tanlang!</p>
+
+</section>
+
+
+<!-- PRODUCTS SECTION -->
+
+<section class="products-section">
+
+    <div class="products-heading">
+
+        <h2>Barcha mahsulotlar</h2>
+
+        <p>Eng yaxshi mahsulotlar SHOPUZ da!</p>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="product-search">
+
+        <input
+            type="text"
+            id="search"
+            placeholder="🔍 Mahsulot qidirish..."
+        >
+
+    </div>
+
+
+    <!-- FILTER -->
+
+    <div class="filter-buttons">
+
+        <button class="filter-btn active" data-category="all">
+            Barchasi
+        </button>
+
+        <button class="filter-btn" data-category="electronics">
+            Elektronika
+        </button>
+
+        <button class="filter-btn" data-category="clothes">
+            Kiyimlar
+        </button>
+
+        <button class="filter-btn" data-category="shoes">
+            Oyoq kiyimlar
+        </button>
+
+        <button class="filter-btn" data-category="accessories">
+            Aksessuarlar
+        </button>
+
+    </div>
+
+
+    <!-- PRODUCT LIST -->
+
+    <div class="products-grid" id="product-list">
+
+
+        <!-- PRODUCT 1 -->
+
+        <div class="product-card"
+            data-name="Naushnik"
+            data-category="electronics"
+            data-price="350000"
+            data-image="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500">
+
+            <img
+                src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+                alt="Naushnik">
+
+            <div class="product-info">
+
+                <span class="product-category">Elektronika</span>
+
+                <h3>Naushnik</h3>
+
+                <p class="product-price">350 000 so'm</p>
+
+                <button onclick="addToCart(this)">
+                    🛒 Savatga qo'shish
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 2 -->
+
+        <div class="product-card"
+            data-name="Smart soat"
+            data-category="electronics"
+            data-price="450000"
+            data-image="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500">
+
+            <img
+                src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+                alt="Smart soat">
+
+            <div class="product-info">
+
+                <span class="product-category">Elektronika</span>
+
+                <h3>Smart soat</h3>
+
+                <p class="product-price">450 000 so'm</p>
+
+                <button onclick="addToCart(this)">
+                    🛒 Savatga qo'shish
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 3 -->
+
+        <div class="product-card"
+            data-name="Krossovka"
+            data-category="shoes"
+            data-price="550000"
+            data-image="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500">
+
+            <img
+                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+                alt="Krossovka">
+
+            <div class="product-info">
+
+                <span class="product-category">Oyoq kiyimlar</span>
+
+                <h3>Krossovka</h3>
+
+                <p class="product-price">550 000 so'm</p>
+
+                <button onclick="addToCart(this)">
+                    🛒 Savatga qo'shish
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 4 -->
+
+        <div class="product-card"
+            data-name="Foto kamera"
+            data-category="electronics"
+            data-price="1200000"
+            data-image="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500">
+
+            <img
+                src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500"
+                alt="Foto kamera">
+
+            <div class="product-info">
+
+                <span class="product-category">Elektronika</span>
+
+                <h3>Foto kamera</h3>
+
+                <p class="product-price">1 200 000 so'm</p>
+
+                <button onclick="addToCart(this)">
+                    🛒 Savatga qo'shish
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 5 -->
+
+        <div class="product-card"
+            data-name="Telefon"
+            data-category="electronics"
+            data-price="2500000"
+            data-image="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500">
+
+            <img
+                src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"
+                alt="Telefon">
+
+            <div class="product-info">
+
+                <span class="product-category">Elektronika</span>
+
+                <h3>Telefon</h3>
+
+                <p class="product-price">2 500 000 so'm</p>
+
+                <button onclick="addToCart(this)">
+                    🛒 Savatga qo'shish
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 6 -->
+
+        <div class="product-card"
+            data-name="Noutbuk"
+            data-category="electronics"
+            data-price="6500000"
+            data-image="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500">
+
+            <img
+                src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"
+                alt="Noutbuk">
+
+            <div class="product-info">
+
+                <span class="product-category">Elektronika</span>
+
+                <h3>Noutbuk</h3>
+
+                <p class="product-price">6 500 000 so'm</p>
+
+                <button onclick="addToCart(this)">
+                    🛒 Savatga qo'shish
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 7 -->
+
+        <div class="product-card"
+            data-name="Ryukzak"
+            data-category="accessories"
+            data-price="250000"
+            data-image="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500">
+
+            <img
+                src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"
+                alt="Ryukzak">
+
+            <div class="product-info">
+
+                <span class="product-category">Aksessuarlar</span>
+
+                <h3>Ryukzak</h3>
+
+                <p class="product-price">250 000 so'm</p>
+
+                <button onclick="addToCart(this)">
+                    🛒 Savatga qo'shish
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 8 -->
+
+        <div class="product-card"
+            data-name="Ko'zoynak"
+            data-category="accessories"
+            data-price="180000"
+            data-image="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500">
+
+            <img
+                src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500"
+                alt="Ko'zoynak">
+
+            <div class="product-info">
+
+                <span class="product-category">Aksessuarlar</span>
+
+                <h3>Ko'zoynak</h3>
+
+                <p class="product-price">180 000 so'm</p>
+
+                <button onclick="addToCart(this)">
+                    🛒 Savatga qo'shish
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 9 -->
+
+        <div class="product-card"
+            data-name="Futbolka"
+            data-category="clothes"
+            data-price="120000"
+            data-image="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500">
+
+            <img
+                src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"
+                alt="Futbolka">
+
+            <div class="product-info">
+
+                <span class="product-category">Kiyimlar</span>
+
+                <h3>Futbolka</h3>
+
+                <p class="product-price">120 000 so'm</p>
+
+                <button onclick="addToCart(this)">
+                    🛒 Savatga qo'shish
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 10 -->
+
+        <div class="product-card"
+            data-name="Kurtka"
+            data-category="clothes"
+            data-price="650000"
+            data-image="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500">
+
+            <img
+                src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500"
+                alt="Kurtka">
+
+            <div class="product-info">
+
+                <span class="product-category">Kiyimlar</span>
+
+                <h3>Kurtka</h3>
+
+                <p class="product-price">650 000 so'm</p>
+
+                <button onclick="addToCart(this)">
+                    🛒 Savatga qo'shish
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <p id="no-results" hidden>
+        😔 Mahsulot topilmadi!
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>SHOPUZ</h2>
+
+    <p>📞 +998 90 123 45 67</p>
+
+    <p>📧 shopuz@gmail.com</p>
+
+    <p>
+        <a href="index.html">Bosh sahifa</a> |
+        <a href="about.html">Biz haqimizda</a> |
+        <a href="contact.html">Aloqa</a>
+    </p>
+
+    <p>© 2026 SHOPUZ. Barcha huquqlar himoyalangan.</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // SAVAT SONI
+
+    function updateCartCount() {
+
+        let count = cart.reduce(
+            (sum, item) => sum + item.quantity, 0
+        );
+
+        document.getElementById("cart-count").textContent = count;
+
+    }
+
+
+    // SAVATGA QO'SHISH
+
+    function addToCart(button) {
+
+        let product = button.closest(".product-card");
+
+        let name = product.dataset.name;
+        let price = Number(product.dataset.price);
+        let image = product.dataset.image;
+
+        let existing = cart.find(item => item.name === name);
+
+        if (existing) {
+
+            existing.quantity++;
+
+        } else {
+
+            cart.push({
+                name: name,
+                price: price,
+                image: image,
+                quantity: 1
+            });
+
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        updateCartCount();
+
+        alert(name + " savatga qo'shildi!");
+
+    }
+
+
+    // QIDIRUV VA KATEGORIYA
+
+    let search = document.getElementById("search");
+
+    let filterButtons = document.querySelectorAll(".filter-btn");
+
+    let selectedCategory = "all";
+
+    function filterProducts() {
+
+        let searchValue = search.value.toLowerCase();
+
+        let products = document.querySelectorAll(".product-card");
+
+        let visibleCount = 0;
+
+        products.forEach(product => {
+
+            let name = product.dataset.name.toLowerCase();
+
+            let category = product.dataset.category;
+
+            let matchesSearch = name.includes(searchValue);
+
+            let matchesCategory =
+                selectedCategory === "all" ||
+                category === selectedCategory;
+
+            if (matchesSearch && matchesCategory) {
+
+                product.style.display = "block";
+                visibleCount++;
+
+            } else {
+
+                product.style.display = "none";
+
+            }
+
+        });
+
+        document.getElementById("no-results").hidden =
+            visibleCount !== 0;
+
+    }
+
+
+    search.addEventListener("input", filterProducts);
+
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", function() {
+
+            filterButtons.forEach(btn =>
+                btn.classList.remove("active")
+            );
+
+            this.classList.add("active");
+
+            selectedCategory = this.dataset.category;
+
+            filterProducts();
+
+        });
+
+    });
+
+
+    updateCartCount();
+
+</script>
+
+</body>
+</html>

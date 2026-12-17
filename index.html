@@ -1,0 +1,582 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHOPUZ - Online Do'kon</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            color: #222;
+        }
+
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px #0001;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ff6600;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ff6600;
+        }
+
+        .cart-link {
+            background: #ff6600;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .hero {
+            min-height: 420px;
+            background:
+                linear-gradient(90deg, #000b, #0003),
+                url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400")
+                center/cover;
+            display: flex;
+            align-items: center;
+            padding: 50px 8%;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 550px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ff6600;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        section {
+            padding: 55px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 35px;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .category {
+            background: white;
+            text-align: center;
+            padding: 25px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 3px 12px #0001;
+        }
+
+        .category span {
+            display: block;
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .search-box {
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .product {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 3px 15px #0001;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .product:hover {
+            transform: translateY(-6px);
+        }
+
+        .product img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .product h3 {
+            margin: 15px 0;
+        }
+
+        .product p {
+            color: #ff6600;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .product button {
+            background: #ff6600;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .product button:hover {
+            background: #e65500;
+        }
+
+        .about {
+            text-align: center;
+            line-height: 1.8;
+            background: white;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            padding: 35px 7%;
+            text-align: center;
+            line-height: 2;
+        }
+
+        @media(max-width: 900px) {
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        SHOP<span>UZ</span>
+    </div>
+
+    <nav>
+        <a href="index.html">Bosh sahifa</a>
+        <a href="#categories">Kategoriyalar</a>
+        <a href="#products">Mahsulotlar</a>
+        <a href="contact.html">Aloqa</a>
+    </nav>
+
+    <a href="cart.html" class="cart-link">
+        🛒 Savat (<span id="cart-count">0</span>)
+    </a>
+
+</header>
+
+<!-- HERO -->
+
+<div class="hero">
+
+    <div class="hero-content">
+
+        <h1>SHOPUZ Online Do'koniga Xush Kelibsiz!</h1>
+
+        <p>
+            Eng sifatli mahsulotlarni eng qulay narxlarda
+            xarid qiling. Biz bilan xarid qilish juda oson!
+        </p>
+
+        <a href="#products" class="btn">
+            Xarid qilish
+        </a>
+
+    </div>
+
+</div>
+
+<!-- CATEGORIES -->
+
+<section id="categories">
+
+    <h2 class="section-title">Kategoriyalar</h2>
+
+    <div class="categories">
+
+        <div class="category">
+            <span>📱</span>
+            Elektronika
+        </div>
+
+        <div class="category">
+            <span>👕</span>
+            Kiyimlar
+        </div>
+
+        <div class="category">
+            <span>👟</span>
+            Oyoq kiyimlar
+        </div>
+
+        <div class="category">
+            <span>⌚</span>
+            Aksessuarlar
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section id="products">
+
+    <h2 class="section-title">Bizning mahsulotlar</h2>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="search"
+            placeholder="🔍 Mahsulot qidirish..."
+        >
+    </div>
+
+    <div class="products" id="product-list">
+
+        <div class="product"
+             data-name="Naushnik"
+             data-price="350000"
+             data-image="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500">
+
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Naushnik">
+
+            <h3>Naushnik</h3>
+
+            <p>350 000 so'm</p>
+
+            <button onclick="addToCart(this)">
+                🛒 Savatga qo'shish
+            </button>
+
+        </div>
+
+        <div class="product"
+             data-name="Smart soat"
+             data-price="450000"
+             data-image="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500">
+
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Smart soat">
+
+            <h3>Smart soat</h3>
+
+            <p>450 000 so'm</p>
+
+            <button onclick="addToCart(this)">
+                🛒 Savatga qo'shish
+            </button>
+
+        </div>
+
+        <div class="product"
+             data-name="Krossovka"
+             data-price="550000"
+             data-image="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500">
+
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Krossovka">
+
+            <h3>Krossovka</h3>
+
+            <p>550 000 so'm</p>
+
+            <button onclick="addToCart(this)">
+                🛒 Savatga qo'shish
+            </button>
+
+        </div>
+
+        <div class="product"
+             data-name="Foto kamera"
+             data-price="1200000"
+             data-image="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500">
+
+            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500" alt="Foto kamera">
+
+            <h3>Foto kamera</h3>
+
+            <p>1 200 000 so'm</p>
+
+            <button onclick="addToCart(this)">
+                🛒 Savatga qo'shish
+            </button>
+
+        </div>
+
+        <div class="product"
+             data-name="Telefon"
+             data-price="2500000"
+             data-image="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500">
+
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500" alt="Telefon">
+
+            <h3>Telefon</h3>
+
+            <p>2 500 000 so'm</p>
+
+            <button onclick="addToCart(this)">
+                🛒 Savatga qo'shish
+            </button>
+
+        </div>
+
+        <div class="product"
+             data-name="Noutbuk"
+             data-price="6500000"
+             data-image="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500">
+
+            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500" alt="Noutbuk">
+
+            <h3>Noutbuk</h3>
+
+            <p>6 500 000 so'm</p>
+
+            <button onclick="addToCart(this)">
+                🛒 Savatga qo'shish
+            </button>
+
+        </div>
+
+        <div class="product"
+             data-name="Ryukzak"
+             data-price="250000"
+             data-image="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500">
+
+            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500" alt="Ryukzak">
+
+            <h3>Ryukzak</h3>
+
+            <p>250 000 so'm</p>
+
+            <button onclick="addToCart(this)">
+                🛒 Savatga qo'shish
+            </button>
+
+        </div>
+
+        <div class="product"
+             data-name="Ko'zoynak"
+             data-price="180000"
+             data-image="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500">
+
+            <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500" alt="Ko'zoynak">
+
+            <h3>Ko'zoynak</h3>
+
+            <p>180 000 so'm</p>
+
+            <button onclick="addToCart(this)">
+                🛒 Savatga qo'shish
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about">
+
+    <h2 class="section-title">Biz haqimizda</h2>
+
+    <p>
+        SHOPUZ — zamonaviy internet-do'kon.
+        Biz mijozlarimizga sifatli mahsulotlar,
+        qulay narxlar va yaxshi xizmat ko'rsatishni maqsad qilganmiz.
+    </p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>SHOPUZ</h2>
+
+    <p>📞 +998 90 123 45 67</p>
+
+    <p>📧 shopuz@gmail.com</p>
+
+    <p>
+        <a href="contact.html" style="color:white">
+            Biz bilan bog'lanish
+        </a>
+    </p>
+
+    <p>© 2026 SHOPUZ. Barcha huquqlar himoyalangan.</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function updateCartCount() {
+
+        let count = cart.reduce(
+            (sum, item) => sum + item.quantity, 0
+        );
+
+        document.getElementById("cart-count").textContent = count;
+
+    }
+
+    function addToCart(button) {
+
+        let product = button.closest(".product");
+
+        let name = product.dataset.name;
+        let price = Number(product.dataset.price);
+        let image = product.dataset.image;
+
+        let existing = cart.find(item => item.name === name);
+
+        if (existing) {
+            existing.quantity++;
+        } else {
+            cart.push({
+                name: name,
+                price: price,
+                image: image,
+                quantity: 1
+            });
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        updateCartCount();
+
+        alert(name + " savatga qo'shildi!");
+
+    }
+
+    // SEARCH
+
+    document.getElementById("search")
+    .addEventListener("input", function() {
+
+        let searchValue = this.value.toLowerCase();
+
+        document.querySelectorAll(".product")
+        .forEach(product => {
+
+            let name = product.dataset.name.toLowerCase();
+
+            product.style.display =
+                name.includes(searchValue) ? "block" : "none";
+
+        });
+
+    });
+
+    updateCartCount();
+
+</script>
+<a href="about.html">Biz haqimizda</a>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pages.css">
+<a href="products.html">Mahsulotlar</a>
+</body>
+</html>
